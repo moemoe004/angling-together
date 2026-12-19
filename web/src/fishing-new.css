@@ -1,0 +1,156 @@
+/* 钓鱼页。底子用 .nl（雾白/夜黑、灰字、细线、一点玫红），水是淡海蓝。直角、不投影。 */
+.nl.nfi {
+  --sea1: #cbdfea; --sea2: #7fa9c4; --foam: #ffffff; --deep: #2c5a7a; --moon: #fdfeff;
+  --tank1: #dcebf2; --tank2: #a9c8da; --wave: #86aec6; --tint: rgba(127, 169, 196, 0.26); --paper: #f4f5f8; --stroke: 0.5px;
+  display: flex; flex-direction: column;
+  user-select: none; -webkit-user-select: none;
+}
+@media (prefers-color-scheme: dark) {
+  .nl.nfi {
+    --sea1: #19344d; --sea2: #081725; --foam: #a8cae0; --deep: #6f99b6; --moon: #dce6ee;
+    --tank1: #163149; --tank2: #0a1b2b; --wave: #5d86a3; --tint: rgba(35, 76, 110, 0.34); --paper: #16171d; --stroke: 0px;
+  }
+}
+.nfi button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nfi button:disabled { cursor: default; }
+.nfi input { user-select: text; -webkit-user-select: text; }
+
+.nfi header { padding: calc(env(safe-area-inset-top, 0px) + 18px) 24px 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.nfi h1 { margin: 0; font-family: "Ephesis", cursive; font-weight: 400; font-size: 46px; line-height: 0.95; -webkit-text-stroke: var(--stroke) var(--paper); }
+.nfi .count { font-family: var(--nl-latin); font-size: 30px; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.nfi .count small { font-size: 15px; color: var(--nl-mute); }
+.nfi nav { display: flex; gap: 28px; padding: 14px 24px 10px; border-bottom: 1px solid var(--nl-hair); }
+.nfi nav button { font-size: 14px; letter-spacing: 0.3em; color: var(--nl-mute); padding-bottom: 6px; position: relative; }
+.nfi nav button[aria-selected="true"] { color: var(--nl-ink); }
+.nfi nav button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0.3em; bottom: -11px; height: 2px; background: var(--nl-rose); }
+.nfi nav .who { margin-left: auto; display: flex; gap: 12px; }
+.nfi nav .who button { font-size: 12px; letter-spacing: 0.1em; }
+.nfi nav .who button[aria-selected="true"]::after { background: var(--nl-ink); height: 1px; }
+.nfi main { flex: 1; min-height: 0; position: relative; }
+
+/* 画出来的鱼 */
+.nfi-art { display: block; }
+.nfi-art svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.nfi-art svg .f { stroke-width: 0.5; opacity: 0.6; }
+.nfi-art svg .eye { fill: currentColor; stroke: none; }
+
+/* 抛竿 */
+.nfi-pond { position: absolute; inset: 0; }
+.nfi-pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nfi-pond .place { position: absolute; left: 24px; top: 18px; font-size: 12px; letter-spacing: 0.3em; color: var(--nl-mute); border-bottom: 1px solid var(--nl-hair); padding-bottom: 3px; }
+.nfi-pond .pts { position: absolute; right: 24px; top: 18px; font-size: 12px; letter-spacing: 0.15em; color: var(--nl-mute); }
+.nfi .nfi-cast, .nfi .nfi-pond .side { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); background: color-mix(in srgb, var(--paper) 82%, transparent); white-space: nowrap; }
+.nfi .nfi-cast { left: 50%; transform: translateX(-50%); font-size: 15px; letter-spacing: 0.6em; padding: 11px 22px 11px 29px; border-top: 1px solid var(--nl-hair); border-bottom: 1px solid var(--nl-hair); }
+.nfi .nfi-cast.wait { color: var(--nl-mute); }
+.nfi .nfi-cast.bite { border-color: var(--nl-rose); }
+.nfi .nfi-pond .side { font-size: 12px; letter-spacing: 0.2em; padding: 9px 10px 9px 12px; }
+.nfi .nfi-pond .side small { font-family: var(--nl-latin); font-size: 13px; letter-spacing: 0; margin-left: 2px; color: var(--nl-mute); }
+.nfi .nfi-pond .side.left { left: 14px; }
+.nfi .nfi-pond .side.right { right: 14px; }
+
+/* 图鉴 */
+.nfi-dex { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 40px); background: linear-gradient(180deg, transparent 30%, var(--tint)); }
+.nfi-dex h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 300; font-size: 12px; letter-spacing: 0.5em; color: var(--nl-mute); padding: 22px 8px 6px; }
+.nfi-dex h2 i {
+  flex: 1; height: 6px; background: var(--wave); opacity: 0.75;
+  --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='6'%3E%3Cpath d='M0 3Q5.5 0.6 11 3T22 3' fill='none' stroke='black' stroke-width='.9'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wm) repeat-x left center / 22px 6px; mask: var(--wm) repeat-x left center / 22px 6px;
+}
+.nfi-dex h2 b { font-family: var(--nl-latin); font-weight: 300; letter-spacing: 0.05em; font-size: 14px; }
+.nfi-dex .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; row-gap: 4px; }
+.nfi-dex .cell { display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 110px; }
+.nfi-dex .cell .nfi-art { width: 100%; height: 62px; }
+.nfi-dex .cell .nm { font-size: 13px; letter-spacing: 0.12em; margin-right: -0.12em; margin-top: 2px; }
+.nfi-dex .cell .no { font-family: var(--nl-latin); font-style: italic; font-size: 11px; color: var(--nl-mute); }
+.nfi-dex .cell.un .nfi-art { opacity: 0.34; }
+
+/* 鱼缸 */
+.nfi-tanks { position: absolute; left: 16px; right: 16px; top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); z-index: 1; }
+.nfi .nfi-tanks button { font-size: 13px; letter-spacing: 0.1em; color: var(--nl-mute); padding: 6px 0 8px; border-bottom: 1px solid var(--nl-hair); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfi .nfi-tanks button[aria-selected="true"] { color: var(--nl-ink); border-bottom-color: var(--nl-ink); }
+.nfi-tanks small { font-family: var(--nl-latin); font-size: 12px; letter-spacing: 0; margin-left: 2px; color: var(--nl-mute); }
+.nfi-tank { position: absolute; left: 16px; right: 16px; top: 56px; bottom: calc(env(safe-area-inset-bottom, 0px) + 54px); border: 1px solid var(--nl-hair); border-top: 0; overflow: hidden; }
+.nfi-tank canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nfi .nfi-swim { position: absolute; left: 0; top: 0; width: 96px; display: flex; flex-direction: column; align-items: center; will-change: transform; }
+.nfi-swim .nfi-art { width: 96px; height: 48px; }
+.nfi-swim > span:last-child { font-size: 12px; letter-spacing: 0.2em; margin-right: -0.2em; white-space: nowrap; }
+.nfi .nfi-rename { position: absolute; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); font-size: 12px; letter-spacing: 0.2em; color: var(--nl-mute); padding: 6px 0; }
+
+/* 底下弹出的纸 */
+.nfi .nfi-veil { position: absolute; inset: 0; z-index: 3; }
+.nfi-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; max-height: 86%; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-top: 1px solid var(--nl-hair); padding: 22px 28px calc(env(safe-area-inset-bottom, 0px) + 24px); animation: nfi-up 0.3s ease; }
+@keyframes nfi-up { from { transform: translateY(40px); opacity: 0; } }
+.nfi-sheet .nfi-art.big { width: 220px; max-width: 100%; height: 110px; margin: 0 auto 10px; }
+.nfi-sheet h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-weight: 300; font-size: 22px; letter-spacing: 0.2em; }
+.nfi-sheet h3 small { font-size: 11px; color: var(--nl-mute); letter-spacing: 0.3em; white-space: nowrap; }
+.nfi-sheet .la { font-family: var(--nl-latin); font-style: italic; color: var(--nl-mute); font-size: 14px; }
+.nfi-sheet p { font-size: 13.5px; line-height: 1.9; margin: 10px 0 0; white-space: pre-line; }
+.nfi-sheet .ru { color: var(--nl-mute); border-left: 2px solid var(--wave); padding-left: 12px; }
+.nfi-sheet .st { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--nl-hair); font-size: 12px; color: var(--nl-mute); align-items: baseline; }
+.nfi-sheet .st b { font-family: var(--nl-latin); font-weight: 300; font-size: 22px; color: var(--nl-ink); margin: 0 4px; }
+.nfi-sheet .st .new { color: var(--nl-rose); }
+.nfi-miss { text-align: center; color: var(--nl-mute); padding: 16px 20px; line-height: 1.9; white-space: pre-line; }
+.nfi-acts { display: flex; margin-top: 18px; border-top: 1px solid var(--nl-hair); }
+.nfi .nfi-acts button { flex: 1; padding: 14px 0 6px; font-size: 14px; letter-spacing: 0.25em; }
+.nfi .nfi-acts button + button { border-left: 1px solid var(--nl-hair); }
+.nfi .nfi-acts button.main { color: var(--nl-rose); }
+.nfi-acts.sub { margin-top: 10px; border-top: 0; }
+.nfi .nfi-acts.sub button { font-size: 12px; color: var(--nl-mute); padding-top: 4px; }
+.nfi-list .head { display: flex; justify-content: space-between; align-items: baseline; letter-spacing: 0.4em; font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--nl-hair); }
+.nfi-list .head small { font-size: 12px; letter-spacing: 0.1em; color: var(--nl-mute); }
+.nfi .nfi-list .row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--nl-hair); text-align: left; letter-spacing: 0.1em; font-size: 14px; }
+.nfi .nfi-list .row small { font-size: 12px; color: var(--nl-mute); letter-spacing: 0; white-space: nowrap; }
+.nfi .nfi-list .row.on { color: var(--nl-rose); }
+.nfi .nfi-list .row:disabled:not(.on) { opacity: 0.5; }
+.nfi-list .goods { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--nl-hair); }
+.nfi .nfi-list .what { flex: 1; min-width: 0; text-align: left; padding: 10px 0; }
+.nfi-list .what small { display: block; font-size: 11px; line-height: 1.6; color: var(--nl-mute); }
+.nfi-list .what em { font-style: normal; font-family: var(--nl-latin); color: var(--nl-mute); }
+.nfi .nfi-list .what.on > span { border-bottom: 1px solid var(--nl-rose); }
+.nfi .nfi-list .buy { font-size: 12px; white-space: nowrap; border: 1px solid var(--nl-hair); padding: 6px 8px; text-align: center; }
+.nfi-list .buy small { display: block; font-size: 10px; color: var(--nl-mute); }
+.nfi .nfi-list .buy:disabled { opacity: 0.4; }
+.nfi .nfi-list .fishrow { display: flex; width: 100%; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--nl-hair); text-align: left; content-visibility: auto; contain-intrinsic-size: auto 57px; }
+.nfi-list .fishrow .nfi-art { width: 78px; height: 40px; flex: none; }
+.nfi-list .fishrow > span:nth-child(2) { flex: 1; min-width: 0; font-size: 14px; letter-spacing: 0.1em; }
+.nfi-list .fishrow small { display: block; font-size: 11px; color: var(--nl-mute); letter-spacing: 0; }
+.nfi-list .fishrow i { font-style: normal; font-size: 11px; color: var(--nl-mute); white-space: nowrap; }
+.nfi-name { display: flex; gap: 14px; align-items: center; }
+.nfi-name input { flex: 1; min-width: 0; background: none; border: 0; border-bottom: 1px solid var(--nl-mute); border-radius: 0; color: inherit; font: inherit; font-size: 16px; padding: 8px 0; outline: none; }
+.nfi .nfi-name button { font-size: 14px; letter-spacing: 0.3em; color: var(--nl-rose); padding: 8px 0 8px 4px; }
+.nfi-toast { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 6; text-align: center; font-size: 13px; line-height: 1.8; padding: 10px 14px; background: var(--paper); border: 1px solid var(--nl-hair); pointer-events: none; }
+
+/* —— 水面/潜水、几竿 —— */
+.nfi .nfi-pond .seg { position: absolute; display: flex; align-items: baseline; gap: 18px; }
+.nfi .seg button { font-size: 13px; letter-spacing: 0.3em; color: var(--nl-mute); padding: 4px 0 5px; border-bottom: 1px solid transparent; }
+.nfi .seg button[aria-selected="true"] { color: var(--nl-ink); border-bottom-color: var(--nl-ink); }
+.nfi .nfi-pond .seg.mode { left: 24px; top: 50px; }
+.nfi .nfi-pond .seg.times { left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); padding: 0 12px; gap: 22px; background: color-mix(in srgb, var(--paper) 82%, transparent); white-space: nowrap; }
+.nfi .seg.times button { font-family: var(--nl-latin); font-size: 19px; letter-spacing: 0; min-width: 20px; }
+.nfi .seg.times em { font-style: normal; font-size: 12px; color: var(--nl-mute); }
+.nfi .frags { position: absolute; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.2em; padding: 8px 6px; background: color-mix(in srgb, var(--paper) 82%, transparent); white-space: nowrap; }
+.nfi .frags i { width: 9px; height: 9px; border: 1px solid var(--nl-mute); transform: rotate(45deg); }
+.nfi .frags i.on { background: var(--nl-ink); border-color: var(--nl-ink); }
+.nfi .frags small { font-size: 11px; letter-spacing: 0; color: var(--nl-mute); }
+.nfi-list .fishrow i.new { color: var(--nl-rose); }
+.nfi-list .head em { font-style: normal; font-family: var(--nl-latin); }
+.nfi-list > p.ru { margin: 10px 0 0; }
+
+/* —— 纸条、图鉴的地点季节 —— */
+.nfi .nfi-pond .slip { position: absolute; right: 24px; top: 50px; font-size: 13px; letter-spacing: 0.3em; margin-right: -0.3em; color: var(--nl-mute); padding: 4px 0 5px; }
+.nfi-sheet .wh { font-size: 12px; letter-spacing: 0.2em; color: var(--nl-mute); margin-top: 6px; }
+.nfi-sheet p.feel { color: var(--nl-mute); }
+.nfi-note textarea { display: block; width: 100%; resize: none; background: none; border: 0; border-bottom: 1px solid var(--nl-mute); border-radius: 0; color: inherit; font: inherit; font-size: 16px; line-height: 1.8; padding: 10px 0 6px; outline: none; overflow: hidden; user-select: text; -webkit-user-select: text; }
+.nfi .nfi-note button { display: block; margin-left: auto; font-size: 14px; letter-spacing: 0.3em; margin-right: -0.3em; color: var(--nl-rose); padding: 12px 0 10px; }
+.nfi .nfi-note button:disabled { color: var(--nl-mute); }
+.nfi-list .note { border-top: 1px solid var(--nl-hair); padding: 12px 0 10px; }
+.nfi-list .note p { margin: 0; }
+.nfi-list .note small { display: block; text-align: right; font-size: 11px; color: var(--nl-mute); margin-top: 4px; }
+.nfi-list .note.afloat p { color: var(--nl-mute); }
+.nfi .nfi-pond .drift { position: absolute; width: 52px; padding: 6px 2px; animation: nfi-bob 4.6s ease-in-out infinite; }
+.nfi-pond .drift svg { display: block; width: 100%; fill: none; stroke: var(--deep); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.nfi-pond .drift .paper { fill: var(--moon); }
+.nfi-pond .drift .tie { stroke: var(--nl-rose); }
+.nfi-pond .drift .glint { stroke: var(--foam); }
+@keyframes nfi-bob { 0%, 100% { transform: translateY(0) rotate(var(--tilt)); } 50% { transform: translateY(5px) rotate(calc(var(--tilt) + 6deg)); } }
+@media (prefers-reduced-motion: reduce) { .nfi .nfi-pond .drift { animation: none; transform: rotate(var(--tilt)); } }

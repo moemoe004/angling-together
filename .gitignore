@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+*_save.json
+*_save.json.*
+game/bottles/

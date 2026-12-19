@@ -1,0 +1,66 @@
+/* 公共底子：雾白（白天）/ 夜黑（夜里）、灰字、细线、一点玫红。夜里跟随系统深色模式。 */
+.nl {
+  --nl-ink: #55545c;
+  --nl-mute: #9a99a3;
+  --nl-hair: rgba(120, 108, 110, 0.16);
+  --nl-rose: #b03a5b;
+  --nl-rose-hi: #d4738f;
+  --nl-mist-top: #f4f5f8;
+  --nl-mist-mid: #e9ebef;
+  --nl-mist-low: #dcdfe5;
+  --nl-serif: "Noto Serif HK", "Songti SC", "STSong", "SimSun", serif;
+  --nl-latin: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --nl-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+  position: relative;
+  overflow: hidden;
+  color: var(--nl-ink);
+  font-family: var(--nl-serif);
+  font-weight: 300;
+  background: linear-gradient(180deg, var(--nl-mist-top), var(--nl-mist-mid) 55%, var(--nl-mist-low));
+}
+
+@media (prefers-color-scheme: dark) {
+  .nl {
+    --nl-ink: #e4e3ea;
+    --nl-mute: #a3a3ae;
+    --nl-hair: rgba(255, 236, 230, 0.09);
+    --nl-rose: #c24a6b;
+    --nl-rose-hi: #c24a6b;
+    --nl-mist-top: #15161b;
+    --nl-mist-mid: #0f1014;
+    --nl-mist-low: #0a0b0e;
+  }
+}
+
+/* 页面标题：拉开字距的英文衬线 + 下面一行小宋体中文 */
+.nl-title { text-align: center; line-height: 1; }
+.nl-title .en {
+  font-family: var(--nl-latin); font-weight: 300; font-size: 23px;
+  letter-spacing: 0.55em; margin-right: -0.55em; color: var(--nl-ink);
+}
+.nl-title .en span { display: inline-block; }
+.nl-title .zh { font-size: 11px; letter-spacing: 0.7em; margin-right: -0.7em; color: var(--nl-mute); margin-top: 9px; }
+
+/* 纯线条小图标按钮（不放返回键，返回靠手势） */
+.nl-ic {
+  all: unset; cursor: pointer; width: 34px; height: 34px;
+  display: grid; place-items: center; color: var(--nl-mute);
+  -webkit-tap-highlight-color: transparent;
+}
+.nl-ic:focus-visible { outline: 1px solid var(--nl-mute); }
+.nl-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 0.9; }
+.nl-ic:disabled { opacity: 0.35; cursor: default; }
+
+/* 玫红凹槽釉线：一页只用一处 */
+.nl-enamel {
+  display: block; width: 34px; height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--nl-rose-hi), var(--nl-rose) 60%);
+  box-shadow: inset 0 0.6px 0 rgba(0, 0, 0, 0.28), 0 0.8px 0 rgba(255, 255, 255, 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  .nl-enamel { box-shadow: inset 0 0.6px 0 rgba(0, 0, 0, 0.5), 0 0.8px 0 rgba(255, 255, 255, 0.06); }
+}
+
+/* 雾和浮尘的画布，铺满整页、不挡手指 */
+.nl-air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
